@@ -218,3 +218,41 @@ function openCbtNotice() {
         "Modul ujian CBT ketat akan dibangun pada tahap berikutnya (mode layar penuh, deteksi pindah tab, dan penguncian sesi). Untuk saat ini, tampilan portal utama sedang difokuskan."
     );
 }
+
+/* =========================================================
+   TOGGLE MENU MOBILE (#nav-toggle -> #nav-menu)
+   ========================================================= */
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    if (navToggle && navMenu) {
+        function closeNavMenu() {
+            navMenu.classList.remove('show', 'open', 'active');
+            navToggle.setAttribute('aria-expanded', 'false');
+        }
+
+        navToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = navMenu.classList.toggle('show');
+            navMenu.classList.toggle('open', isOpen);
+            navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        navMenu.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+                closeNavMenu();
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+                closeNavMenu();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeNavMenu();
+            }
+        });
+    }
