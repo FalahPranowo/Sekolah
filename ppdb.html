@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informasi PPDB Online • SMA Negeri 1 Nanga Mahap (SNAMA)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('snama-theme');
+                if (savedTheme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Layar Loading 5 Titik (Ring Ungu -> Titik Ungu Melompat) -->
+    <div id="page-loader" class="page-loader" aria-hidden="true">
+        <div class="loader-box">
+            <div class="loader-dots">
+                <span class="dot-ring"></span>
+                <span class="dot-ring"></span>
+                <span class="dot-ring"></span>
+                <span class="dot-ring"></span>
+                <span class="dot-ring"></span>
+            </div>
+            <span class="loader-text">Memuat Portal SNAMA...</span>
+        </div>
+    </div>
+
+    <!-- Watermark Logo SNAMA Samar di Latar Belakang -->
+    <div class="bg-watermark" aria-hidden="true">
+        <div class="watermark-emblem">
+            <img src="aset/foto/Logo_SMANSA.png" alt="Logo SMAN 1 Nanga Mahap">
+            <span>SNAMA</span>
+            <small>NANGA MAHAP</small>
+        </div>
+    </div>
+
+    <!-- Ticker Pengumuman Berjalan -->
+    <div class="ticker-strip">
+        <div class="container ticker-flex">
+            <span class="ticker-tag">PENGUMUMAN</span>
+            <div class="ticker-track">
+                <div class="ticker-move">
+                    <span>Informasi PPDB Tahun Ajaran 2026/2027 • Persiapan Evaluasi Semester Berbasis Komputer SNAMA • Pembinaan Prestasi Akademik &amp; Non-Akademik Kecamatan Nanga Mahap, Kabupaten Sekadau</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar Liquid Glass -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="beranda.html" class="brand">
+                <div class="brand-logo">
+                    <img src="aset/foto/Logo_SMANSA.png" alt="Logo SMAN 1 Nanga Mahap">
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">SMAN 1 NANGA MAHAP</span>
+                    <span class="brand-sub">SNAMA • Kab. Sekadau</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" id="nav-menu">
+                <a href="beranda.html" class="nav-link">Beranda</a>
+                <a href="profil.html" class="nav-link">Profil</a>
+                <a href="ekskul-guru.html" class="nav-link">Ekskul &amp; Guru</a>
+                <a href="berita.html" class="nav-link">Berita</a>
+                <a href="ppdb.html" class="nav-link active">PPDB</a>
+                <a href="kontak.html" class="nav-link">Kontak</a>
+                <button type="button" class="theme-switch" id="theme-toggle" role="switch" aria-checked="false" aria-label="Mode Gelap" title="Ganti Mode Gelap / Terang">
+                    <span class="switch-track">
+                        <span class="switch-char switch-off" aria-hidden="true">O</span>
+                        <span class="switch-char switch-on" aria-hidden="true">I</span>
+                        <span class="switch-thumb" aria-hidden="true"></span>
+                    </span>
+                    <span class="switch-text" id="theme-label">O</span>
+                </button>
+                <button type="button" class="btn-cbt" onclick="openCbtNotice()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+                    Portal CBT
+                </button>
+            </nav>
+
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Buka Menu">☰</button>
+        </div>
+    </header>
+
+    <!-- Konten Utama PPDB -->
+    <main class="page-section">
+        <div class="container">
+            <!-- Header PPDB Liquid Glass -->
+            <section class="liquid-glass ppdb-hero-glass" aria-label="Header PPDB SNAMA">
+                <div class="badge-pill">Penerimaan Peserta Didik Baru • TA 2026/2027</div>
+                <h1>Informasi PPDB SMA Negeri 1 Nanga Mahap</h1>
+                <p>Panduan jalur pendaftaran, alur tahapan seleksi, berkas persyaratan, serta simulasi pengecekan data pendaftar calon peserta didik baru SNAMA.</p>
+                <div class="ppdb-hero-actions">
+                    <a href="#alur-pendaftaran" class="btn btn-primary">Lihat Alur Pendaftaran</a>
+                    <a href="#cek-pendaftar" class="btn btn-glass">Cek Status &amp; Simulasi</a>
+                </div>
+            </section>
+
+            <!-- Jalur Pendaftaran (Filterable) -->
+            <section class="home-block" id="alur-pendaftaran" aria-label="Jalur Pendaftaran PPDB">
+                <div class="liquid-glass section-title-glass">
+                    <span class="kicker">JALUR SELEKSI &amp; KETENTUAN</span>
+                    <h2>Jalur Pendaftaran PPDB SNAMA</h2>
+                </div>
+
+                <div class="filter-bar" role="group" aria-label="Filter Jalur PPDB">
+                    <button type="button" class="filter-btn active" data-ppdb-filter="all">Semua Jalur</button>
+                    <button type="button" class="filter-btn" data-ppdb-filter="domisili">Domisili / Zonasi</button>
+                    <button type="button" class="filter-btn" data-ppdb-filter="prestasi">Prestasi</button>
+                    <button type="button" class="filter-btn" data-ppdb-filter="afirmasi-mutasi">Afirmasi &amp; Mutasi</button>
+                </div>
+
+                <div class="ppdb-tracks-grid" id="ppdb-tracks-grid">
+                    <article class="liquid-glass card-pad ppdb-track-card" data-ppdb-cat="domisili">
+                        <span class="ppdb-tag">JALUR UTAMA</span>
+                        <h3>Jalur Domisili / Zonasi</h3>
+                        <p>Diperuntukkan bagi calon peserta didik yang berdomisili di wilayah administratif yang ditetapkan sesuai ketentuan penerimaan peserta didik baru.</p>
+                        <ul class="ppdb-bullet-list">
+                            <li>Mengacu pada alamat Kartu Keluarga sesuai ketentuan</li>
+                            <li>Verifikasi dokumen kependudukan oleh panitia</li>
+                            <li>Cocok bagi warga Kecamatan Nanga Mahap &amp; sekitarnya</li>
+                        </ul>
+                    </article>
+
+                    <article class="liquid-glass card-pad ppdb-track-card" data-ppdb-cat="prestasi">
+                        <span class="ppdb-tag">AKADEMIK &amp; NON-AKADEMIK</span>
+                        <h3>Jalur Prestasi</h3>
+                        <p>Diperuntukkan bagi calon peserta didik yang memiliki capaian rapor atau piagam/sertifikat kejuaraan di bidang akademik maupun non-akademik.</p>
+                        <ul class="ppdb-bullet-list">
+                            <li>Melampirkan bukti nilai rapor atau piagam/sertifikat resmi</li>
+                            <li>Meliputi kejuaraan olahraga, seni, sains, maupun organisasi</li>
+                            <li>Diverifikasi sesuai kriteria &amp; kuota jalur prestasi</li>
+                        </ul>
+                    </article>
+
+                    <article class="liquid-glass card-pad ppdb-track-card" data-ppdb-cat="afirmasi-mutasi">
+                        <span class="ppdb-tag">SOSIAL &amp; PERPINDAHAN</span>
+                        <h3>Jalur Afirmasi &amp; Mutasi</h3>
+                        <p>Jalur afirmasi mendukung peserta didik dari keluarga ekonomi tidak mampu/pemegang kartu bantuan sah, sedangkan jalur mutasi untuk perpindahan tugas orang tua/wali.</p>
+                        <ul class="ppdb-bullet-list">
+                            <li>Afirmasi: dokumen/kartu program bantuan yang berlaku</li>
+                            <li>Mutasi: surat pindah tugas instansi/orang tua/wali</li>
+                            <li>Disesuaikan dengan kuota resmi masing-masing jalur</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Alur Tahapan & Persyaratan Berkas -->
+            <section class="home-block" aria-label="Tahapan dan Berkas Persyaratan">
+                <div class="liquid-glass section-title-glass">
+                    <span class="kicker">PANDUAN TEKNIS</span>
+                    <h2>Tahapan Pendaftaran &amp; Berkas Wajib</h2>
+                </div>
+
+                <div class="two-col">
+                    <div class="liquid-glass card-pad">
+                        <span class="kicker">LANGKAH TERSTRUKTUR</span>
+                        <h3>Alur Tahapan PPDB</h3>
+                        <ol class="ppdb-step-list">
+                            <li><strong>Persiapan Dokumen:</strong> Menyiapkan berkas identitas, rapor/ijazah/SKL, serta dokumen pendukung jalur yang dipilih.</li>
+                            <li><strong>Pendataan &amp; Pengisian Formulir:</strong> Mengisi data calon peserta didik sesuai petunjuk resmi panitia PPDB sekolah/daerah.</li>
+                            <li><strong>Verifikasi Berkas:</strong> Panitia memeriksa kesesuaian data dan dokumen pendukung calon pendaftar.</li>
+                            <li><strong>Pengumuman &amp; Daftar Ulang:</strong> Peserta didik yang dinyatakan diterima melakukan daftar ulang sesuai jadwal yang ditetapkan.</li>
+                        </ol>
+                    </div>
+
+                    <div class="liquid-glass card-pad">
+                        <span class="kicker">DOKUMEN PENDUKUNG</span>
+                        <h3>Berkas yang Perlu Disiapkan</h3>
+                        <ul class="ppdb-check-list">
+                            <li>Kartu Keluarga (KK) dan Akta Kelahiran calon peserta didik</li>
+                            <li>Rapor semester terakhir / Surat Keterangan Lulus (SKL) / Ijazah jenjang SMP/MTs</li>
+                            <li>Pas foto terbaru sesuai ketentuan panitia</li>
+                            <li>Dokumen pendukung khusus (sertifikat prestasi, surat mutasi, atau kartu afirmasi bila mendaftar jalur terkait)</li>
+                        </ul>
+                        <div class="ppdb-note-box">
+                            <strong>Catatan:</strong> Jadwal resmi dan ketentuan teknis mengikuti pengumuman terbaru panitia PPDB serta dinas pendidikan terkait.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cek Status / Simulasi Data Pendaftar (Persisten di localStorage) -->
+            <section class="home-block" id="cek-pendaftar" aria-label="Simulasi Cek Status dan Registrasi Awal PPDB">
+                <div class="liquid-glass section-title-glass">
+                    <span class="kicker">SIMULASI PORTAL</span>
+                    <h2>Cek Status Pendaftar &amp; Simulasi Berkas</h2>
+                </div>
+
+                <div class="ppdb-sim-layout">
+                    <!-- Form Simulasi Pendaftaran Awal -->
+                    <div class="liquid-glass card-pad">
+                        <h3>Simulasi Input Data Calon Pendaftar</h3>
+                        <p class="ppdb-sub-text">Coba simulasikan input data awal calon peserta didik di browser (tersimpan lokal untuk uji coba tampilan sebelum terhubung database).</p>
+
+                        <form id="ppdb-sim-form" class="ppdb-form">
+                            <div class="ppdb-field">
+                                <label for="ppdb-nama">Nama Lengkap Calon Siswa</label>
+                                <input type="text" id="ppdb-nama" class="glass-input" placeholder="Contoh: Ahmad Fauzan" required>
+                            </div>
+
+                            <div class="ppdb-form-row">
+                                <div class="ppdb-field">
+                                    <label for="ppdb-nisn">NISN</label>
+                                    <input type="text" id="ppdb-nisn" class="glass-input" placeholder="Contoh: 0081234567" required>
+                                </div>
+                                <div class="ppdb-field">
+                                    <label for="ppdb-jalur">Pilihan Jalur</label>
+                                    <select id="ppdb-jalur" class="glass-input">
+                                        <option value="Jalur Domisili / Zonasi">Jalur Domisili / Zonasi</option>
+                                        <option value="Jalur Prestasi">Jalur Prestasi</option>
+                                        <option value="Jalur Afirmasi &amp; Mutasi">Jalur Afirmasi &amp; Mutasi</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="ppdb-field">
+                                <label for="ppdb-asal">Asal Sekolah (SMP / MTs)</label>
+                                <input type="text" id="ppdb-asal" class="glass-input" placeholder="Contoh: SMPN 1 Nanga Mahap" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Simpan Simulasi Pendaftar</button>
+                        </form>
+                    </div>
+
+                    <!-- Pencarian & Daftar Simulasi Pendaftar -->
+                    <div class="liquid-glass card-pad">
+                        <h3>Pencarian &amp; Status Simulasi</h3>
+                        <p class="ppdb-sub-text">Cari berdasarkan nama atau NISN untuk melihat status kelengkapan berkas simulasi.</p>
+
+                        <div class="ppdb-search-bar">
+                            <input type="search" id="ppdb-search-input" class="glass-input" placeholder="Cari nama atau NISN...">
+                        </div>
+
+                        <div class="ppdb-applicant-list" id="ppdb-applicant-list"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer 3 Kolom SNAMA -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-brand-top">
+                        <div class="footer-logo-box">
+                            <img src="aset/foto/Logo_SMANSA.png" alt="Logo SMAN 1 Nanga Mahap">
+                        </div>
+                        <div>
+                            <strong class="footer-title">SMA Negeri 1 Nanga Mahap</strong>
+                            <span class="footer-sub">Kecamatan Nanga Mahap • Kabupaten Sekadau</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">
+                        Media informasi resmi SMA Negeri 1 Nanga Mahap dalam menyampaikan profil sekolah, kegiatan akademik &amp; non-akademik, layanan PPDB, serta informasi pendidikan kepada warga sekolah dan masyarakat secara terbuka.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>MENU INFORMASI</h4>
+                    <ul class="footer-links">
+                        <li><a href="beranda.html">Beranda &amp; Sambutan</a></li>
+                        <li><a href="profil.html">Profil, Visi &amp; Misi Sekolah</a></li>
+                        <li><a href="ekskul-guru.html">Ekstrakurikuler &amp; Dewan Guru</a></li>
+                        <li><a href="berita.html">Berita &amp; Agenda Kegiatan</a></li>
+                        <li><a href="ppdb.html">Informasi PPDB Online</a></li>
+                        <li><a href="kontak.html">Kontak &amp; Layanan Informasi</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>KONTAK &amp; JAM LAYANAN KANTOR</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <span class="footer-icon" aria-hidden="true">📍</span>
+                            <span>Jl. Raya Nanga Mahap, Kec. Nanga Mahap, Kab. Sekadau, Kalimantan Barat</span>
+                        </li>
+                        <li>
+                            <span class="footer-icon" aria-hidden="true">📞</span>
+                            <span>Layanan Tata Usaha: 0812-0000-0000 (WhatsApp)</span>
+                        </li>
+                        <li>
+                            <span class="footer-icon" aria-hidden="true">✉️</span>
+                            <span>info@sman1nangamahap.sch.id</span>
+                        </li>
+                        <li>
+                            <span class="footer-icon" aria-hidden="true">🕒</span>
+                            <div>
+                                <div>Senin – Jumat: 07.15 – 14.30 WIB</div>
+                                <small>Sabtu: Kegiatan Ekstrakurikuler &amp; Layanan Terbatas</small>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 SMA Negeri 1 Nanga Mahap. Seluruh Hak Cipta Dilindungi.</span>
+                <span>Portal Informasi Sekolah • Kec. Nanga Mahap, Kab. Sekadau</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Informasi -->
+    <div id="info-modal" class="modal hidden">
+        <div class="liquid-glass modal-box">
+            <button type="button" class="modal-close" onclick="closeInfoModal()" aria-label="Tutup">&times;</button>
+            <h3 id="modal-title"></h3>
+            <p id="modal-body" style="margin: 12px 0 20px; color: var(--text-muted);"></p>
+            <button type="button" class="btn btn-primary" onclick="closeInfoModal()">Mengerti</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        (function () {
+            // Filter Jalur PPDB
+            const filterBtns = document.querySelectorAll('[data-ppdb-filter]');
+            const trackCards = document.querySelectorAll('.ppdb-track-card');
+
+            filterBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-ppdb-filter');
+                    filterBtns.forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    trackCards.forEach((card) => {
+                        const cat = card.getAttribute('data-ppdb-cat');
+                        card.style.display = (filter === 'all' || cat === filter) ? '' : 'none';
+                    });
+                });
+            });
+
+            // Simulasi Data Pendaftar (localStorage)
+            const STORAGE_KEY = 'snama-ppdb-simulasi-v1';
+            const defaultApplicants = [
+                {
+                    id: 'ppdb-1',
+                    nama: 'Nadia Pratama',
+                    nisn: '0084512091',
+                    jalur: 'Jalur Domisili / Zonasi',
+                    asal: 'SMPN 1 Nanga Mahap',
+                    status: 'Berkas Awal Terdata'
+                },
+                {
+                    id: 'ppdb-2',
+                    nama: 'Rizky Saputra',
+                    nisn: '0087723104',
+                    jalur: 'Jalur Prestasi',
+                    asal: 'SMPN 2 Nanga Mahap',
+                    status: 'Menunggu Verifikasi Piagam'
+                }
+            ];
+
+            function loadApplicants() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return defaultApplicants;
+                    const parsed = JSON.parse(raw);
+                    return Array.isArray(parsed) && parsed.length ? parsed : defaultApplicants;
+                } catch (err) {
+                    return defaultApplicants;
+                }
+            }
+
+            function saveApplicants(list) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                } catch (err) {}
+            }
+
+            let applicants = loadApplicants();
+
+            const listEl = document.getElementById('ppdb-applicant-list');
+            const searchEl = document.getElementById('ppdb-search-input');
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function renderApplicants() {
+                if (!listEl) return;
+                const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+                const filtered = applicants.filter((item) => {
+                    if (!q) return true;
+                    return (
+                        item.nama.toLowerCase().includes(q) ||
+                        item.nisn.toLowerCase().includes(q) ||
+                        item.jalur.toLowerCase().includes(q) ||
+                        item.asal.toLowerCase().includes(q)
+                    );
+                });
+
+                if (!filtered.length) {
+                    listEl.innerHTML = '<div class="ppdb-empty-state">Tidak ada data simulasi pendaftar yang cocok dengan pencarian.</div>';
+                    return;
+                }
+
+                listEl.innerHTML = filtered.map((item) => `
+                    <article class="ppdb-applicant-item">
+                        <div class="ppdb-applicant-top">
+                            <strong>${escapeHtml(item.nama)}</strong>
+                            <span class="ppdb-status-chip">${escapeHtml(item.status)}</span>
+                        </div>
+                        <div class="ppdb-applicant-meta">
+                            <span>NISN: ${escapeHtml(item.nisn)}</span>
+                            <span>•</span>
+                            <span>${escapeHtml(item.jalur)}</span>
+                        </div>
+                        <small class="ppdb-applicant-school">Asal Sekolah: ${escapeHtml(item.asal)}</small>
+                    </article>
+                `).join('');
+            }
+
+            const simForm = document.getElementById('ppdb-sim-form');
+            const namaInput = document.getElementById('ppdb-nama');
+            const nisnInput = document.getElementById('ppdb-nisn');
+            const jalurSelect = document.getElementById('ppdb-jalur');
+            const asalInput = document.getElementById('ppdb-asal');
+
+            if (simForm) {
+                simForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const nama = namaInput ? namaInput.value.trim() : '';
+                    const nisn = nisnInput ? nisnInput.value.trim() : '';
+                    const jalur = jalurSelect ? jalurSelect.value : 'Jalur Domisili / Zonasi';
+                    const asal = asalInput ? asalInput.value.trim() : '';
+                    if (!nama || !nisn || !asal) return;
+
+                    applicants.unshift({
+                        id: 'ppdb-' + Date.now(),
+                        nama: nama,
+                        nisn: nisn,
+                        jalur: jalur,
+                        asal: asal,
+                        status: 'Simulasi Terdaftar'
+                    });
+
+                    saveApplicants(applicants);
+                    renderApplicants();
+                    simForm.reset();
+
+                    const modal = document.getElementById('info-modal');
+                    const mTitle = document.getElementById('modal-title');
+                    const mBody = document.getElementById('modal-body');
+                    if (mTitle && mBody && modal) {
+                        mTitle.textContent = 'Simulasi Data Tersimpan';
+                        mBody.textContent = 'Data simulasi untuk ' + nama + ' (NISN: ' + nisn + ') pada ' + jalur + ' telah ditambahkan ke daftar lokal.';
+                        modal.classList.remove('hidden');
+                    }
+                });
+            }
+
+            if (searchEl) {
+                searchEl.addEventListener('input', renderApplicants);
+            }
+
+            renderApplicants();
+        })();
+    </script>
+</body>
+</html>

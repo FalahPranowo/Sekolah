@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berita, Pengumuman & Diskusi • SMA Negeri 1 Nanga Mahap (SNAMA)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('snama-theme');
+                if (savedTheme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Layar Loading 5 Titik (Ring Ungu -> Titik Ungu Melompat) -->
+    <div id="page-loader" class="page-loader" aria-hidden="true">
+        <div class="loader-box">
+            <div class="loader-dots">
+                <span class="dot-ring"></span>
+                <span class="dot-ring"></span>
+                <span class="dot-ring"></span>
+                <span class="dot-ring"></span>
+                <span class="dot-ring"></span>
+            </div>
+            <span class="loader-text">Memuat Portal SNAMA...</span>
+        </div>
+    </div>
+
+    <!-- Watermark Logo SNAMA Samar di Latar Belakang -->
+    <div class="bg-watermark" aria-hidden="true">
+        <div class="watermark-emblem">
+            <img src="aset/foto/Logo_SMANSA.png" alt="Logo SMAN 1 Nanga Mahap">
+            <span>SNAMA</span>
+            <small>NANGA MAHAP</small>
+        </div>
+    </div>
+
+    <!-- Ticker Pengumuman Berjalan -->
+    <div class="ticker-strip">
+        <div class="container ticker-flex">
+            <span class="ticker-tag">PENGUMUMAN</span>
+            <div class="ticker-track">
+                <div class="ticker-move">
+                    <span>Informasi PPDB Tahun Ajaran 2026/2027 • Persiapan Evaluasi Semester Berbasis Komputer SNAMA • Pembinaan Prestasi Akademik &amp; Non-Akademik Kecamatan Nanga Mahap, Kabupaten Sekadau</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar Liquid Glass -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="beranda.html" class="brand">
+                <div class="brand-logo">
+                    <img src="aset/foto/Logo_SMANSA.png" alt="Logo SMAN 1 Nanga Mahap">
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">SMAN 1 NANGA MAHAP</span>
+                    <span class="brand-sub">SNAMA • Kab. Sekadau</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" id="nav-menu">
+                <a href="beranda.html" class="nav-link">Beranda</a>
+                <a href="profil.html" class="nav-link">Profil</a>
+                <a href="ekskul-guru.html" class="nav-link">Ekskul &amp; Guru</a>
+                <a href="berita.html" class="nav-link active">Berita</a>
+                <a href="ppdb.html" class="nav-link">PPDB</a>
+                <a href="kontak.html" class="nav-link">Kontak</a>
+                <button type="button" class="theme-switch" id="theme-toggle" role="switch" aria-checked="false" aria-label="Mode Gelap" title="Ganti Mode Gelap / Terang">
+                    <span class="switch-track">
+                        <span class="switch-char switch-off" aria-hidden="true">O</span>
+                        <span class="switch-char switch-on" aria-hidden="true">I</span>
+                        <span class="switch-thumb" aria-hidden="true"></span>
+                    </span>
+                    <span class="switch-text" id="theme-label">O</span>
+                </button>
+                <button type="button" class="btn-cbt" onclick="openCbtNotice()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+                    Portal CBT
+                </button>
+            </nav>
+
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Buka Menu">☰</button>
+        </div>
+    </header>
+
+    <!-- Konten Utama Berita -->
+    <main class="page-section">
+        <div class="container">
+            <!-- 1. Papan Pengumuman & Room Tanya Jawab / Diskusi User + Admin -->
+            <section class="liquid-glass card-pad board-room-section" aria-label="Papan Pengumuman dan Room Diskusi">
+                <div class="board-room-top">
+                    <div>
+                        <div class="badge-pill">Papan Pengumuman &amp; Room Diskusi • SNAMA</div>
+                        <h1>Papan Pengumuman &amp; Ruang Tanya Jawab</h1>
+                        <p class="board-room-sub">Informasi resmi terkini dari sekolah serta room diskusi dua arah antar siswa/wali dan admin SNAMA.</p>
+                    </div>
+                    <div class="role-switch-bar" role="group" aria-label="Mode Pengirim Komentar">
+                        <button type="button" class="role-btn active" id="role-user-btn" data-role="User">Kirim sebagai User</button>
+                        <button type="button" class="role-btn" id="role-admin-btn" data-role="Admin SNAMA">Kirim sebagai Admin</button>
+                    </div>
+                </div>
+
+                <!-- Daftar Pengumuman Terpasang (Pinned) -->
+                <div class="pinned-grid" id="pinned-announcements">
+                    <article class="liquid-glass pin-card">
+                        <div class="pin-meta">
+                            <span class="pin-badge">TERSEMAT • AKADEMIK</span>
+                            <time>05 Des 2026</time>
+                        </div>
+                        <h3>Persiapan Evaluasi Semester Berbasis Komputer (CBT)</h3>
+                        <p>Peserta didik diimbau memeriksa akun ujian, memastikan perangkat/jaringan siap, dan mengikuti jadwal simulasi dari wali kelas masing-masing.</p>
+                    </article>
+
+                    <article class="liquid-glass pin-card">
+                        <div class="pin-meta">
+                            <span class="pin-badge">TERSEMAT • PPDB</span>
+                            <time>02 Des 2026</time>
+                        </div>
+                        <h3>Layanan Informasi &amp; Persiapan PPDB Tahun Ajaran 2026/2027</h3>
+                        <p>Calon peserta didik dan orang tua dapat memantau jalur pendaftaran, berkas persyaratan, serta mengajukan pertanyaan langsung di room diskusi.</p>
+                    </article>
+
+                    <article class="liquid-glass pin-card">
+                        <div class="pin-meta">
+                            <span class="pin-badge">TERSEMAT • KESISWAAN</span>
+                            <time>28 Nov 2026</time>
+                        </div>
+                        <h3>Pembinaan Ekstrakurikuler &amp; Persiapan Lomba Pelajar</h3>
+                        <p>Jadwal latihan rutin Pramuka, PMR, olahraga, seni budaya, dan pembinaan OSN/karya ilmiah berjalan sesuai arahan pembina.</p>
+                    </article>
+                </div>
+
+                <!-- Room Komentar & Balasan Antar User dan Admin -->
+                <div class="discussion-room">
+                    <div class="room-header">
+                        <div>
+                            <h3>Room Diskusi &amp; Balasan Pengumuman</h3>
+                            <p>Tanyakan info pengumuman, jadwal kegiatan, atau berikan balasan langsung di thread diskusi.</p>
+                        </div>
+                        <span class="room-active-badge" id="active-role-indicator">Mode aktif: <strong>User</strong></span>
+                    </div>
+
+                    <!-- Form Thread Baru -->
+                    <form id="new-thread-form" class="room-form">
+                        <div class="room-form-row">
+                            <input type="text" id="thread-author" class="glass-input" placeholder="Nama Anda (contoh: Budi / Wali Kelas / Admin TU)" required>
+                            <select id="thread-topic" class="glass-input">
+                                <option value="Pengumuman Umum">Pengumuman Umum</option>
+                                <option value="CBT & Akademik">CBT &amp; Akademik</option>
+                                <option value="PPDB 2026/2027">PPDB 2026/2027</option>
+                                <option value="Ekskul & Kegiatan">Ekskul &amp; Kegiatan</option>
+                            </select>
+                        </div>
+                        <div class="room-form-action">
+                            <input type="text" id="thread-message" class="glass-input" placeholder="Tulis pertanyaan, tanggapan, atau pengumuman baru di room..." required>
+                            <button type="submit" class="btn btn-primary">Kirim ke Room</button>
+                        </div>
+                    </form>
+
+                    <!-- Daftar Thread & Balasan Berjenjang -->
+                    <div class="thread-list" id="discussion-thread-list"></div>
+                </div>
+            </section>
+
+            <!-- 2. Portal Berita: Hot / Terbaru / Viral di Atas Paling Besar + Berita Lainnya di Bawah -->
+            <section class="home-block" aria-label="Portal Berita SNAMA">
+                <div class="liquid-glass section-title-glass">
+                    <span class="kicker">PORTAL BERITA &amp; AGENDA</span>
+                    <h2>Kabar Terkini &amp; Sorotan SNAMA</h2>
+                </div>
+
+                <!-- Filter Kategori Berita -->
+                <div class="filter-bar" role="group" aria-label="Filter Berita">
+                    <button type="button" class="filter-btn active" data-news-filter="all">Semua Berita</button>
+                    <button type="button" class="filter-btn" data-news-filter="hot">Hot / Viral</button>
+                    <button type="button" class="filter-btn" data-news-filter="akademik">Akademik &amp; CBT</button>
+                    <button type="button" class="filter-btn" data-news-filter="kesiswaan">Kesiswaan &amp; Ekskul</button>
+                </div>
+
+                <!-- Kartu Utama Paling Besar (Hot / Terbaru / Viral) -->
+                <article class="liquid-glass hot-hero-news news-card-item" data-news-cat="hot" data-news-title="Persiapan Ujian Berbasis Komputer (CBT) &amp; Penguatan Literasi Digital Siswa SNAMA" data-news-date="05 Des 2026" data-news-tag="HOT • TERBARU • VIRAL" data-news-body="SMA Negeri 1 Nanga Mahap mematangkan kesiapan sarana digital, jaringan lokal, serta pendampingan teknis bagi peserta didik menjelang evaluasi semester berbasis komputer. Selain kelancaran teknis ujian, sekolah juga mendorong budaya belajar mandiri dan kejujuran akademik di seluruh kelas.">
+                    <div class="hot-hero-media">
+                        <span class="hot-ribbon">🔥 HOT • TERBARU • VIRAL</span>
+                        <div class="hot-hero-emblem">
+                            <img src="aset/foto/Logo_SMANSA.png" alt="Sorotan Berita SNAMA">
+                            <span>SNAMA NEWSROOM</span>
+                        </div>
+                    </div>
+                    <div class="hot-hero-content">
+                        <div class="news-meta-line">
+                            <span class="news-pill hot-pill">Sorotan Utama</span>
+                            <time>05 Des 2026</time>
+                            <span>•</span>
+                            <span>Kec. Nanga Mahap</span>
+                        </div>
+                        <h2>Persiapan Ujian Berbasis Komputer (CBT) &amp; Penguatan Literasi Digital Siswa SNAMA</h2>
+                        <p>Menjelang agenda evaluasi semester, pihak sekolah bersama tim teknis dan dewan guru menyiapkan alur uji coba perangkat, tata tertib ruang ujian, serta panduan akses portal CBT agar seluruh siswa dapat mengikuti penilaian dengan lancar dan tertib.</p>
+                        <div class="hot-hero-footer">
+                            <button type="button" class="btn btn-primary open-news-detail">Baca Berita Lengkap</button>
+                            <a href="#discussion-thread-list" class="btn btn-glass">Diskusikan di Room</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Grid Berita Lainnya (Gaya Portal Berita) -->
+                <div class="news-portal-grid" id="news-other-grid">
+                    <article class="liquid-glass card-pad news-card news-card-item" data-news-cat="akademik" data-news-title="Pembekalan Strategi Belajar &amp; Manajemen Waktu Menghadapi Evaluasi Akhir" data-news-date="03 Des 2026" data-news-tag="AKADEMIK" data-news-body="Guru mata pelajaran dan tim wali kelas memberikan arahan penyusunan jadwal belajar harian, ringkasan materi inti, serta latihan soal terarah bagi peserta didik SNAMA agar lebih siap menghadapi evaluasi akhir.">
+                        <div class="news-card-top">
+                            <span class="news-pill">Akademik</span>
+                            <time>03 Des 2026</time>
+                        </div>
+                        <h3>Pembekalan Strategi Belajar &amp; Manajemen Waktu Menghadapi Evaluasi Akhir</h3>
+                        <p>Panduan praktis menyusun jadwal belajar efektif, memilih kisi-kisi utama, dan menjaga kondisi fisik selama masa persiapan ujian.</p>
+                        <button type="button" class="news-read-link open-news-detail">Baca Selengkapnya →</button>
+                    </article>
+
+                    <article class="liquid-glass card-pad news-card news-card-item" data-news-cat="kesiswaan" data-news-title="Semangat Ekstrakurikuler Pramuka, PMR &amp; Olahraga Membangun Karakter Siswa" data-news-date="01 Des 2026" data-news-tag="KESISWAAN" data-news-body="Kegiatan ekstrakurikuler di SMA Negeri 1 Nanga Mahap terus menjadi ruang pembinaan karakter, disiplin, kerja sama tim, dan kepemimpinan siswa di luar jam pelajaran reguler.">
+                        <div class="news-card-top">
+                            <span class="news-pill">Kesiswaan</span>
+                            <time>01 Des 2026</time>
+                        </div>
+                        <h3>Semangat Ekstrakurikuler Pramuka, PMR &amp; Olahraga Membangun Karakter Siswa</h3>
+                        <p>Latihan rutin dan pembinaan minat bakat diarahkan untuk menyeimbangkan capaian akademik dengan ketangguhan karakter dan sportivitas.</p>
+                        <button type="button" class="news-read-link open-news-detail">Baca Selengkapnya →</button>
+                    </article>
+
+                    <article class="liquid-glass card-pad news-card news-card-item" data-news-cat="hot" data-news-title="Arah Layanan Informasi Publik &amp; Kesiapan PPDB Tahun Ajaran 2026/2027" data-news-date="29 Nov 2026" data-news-tag="VIRAL • PPDB" data-news-body="Portal informasi SMA Negeri 1 Nanga Mahap disiapkan untuk memudahkan calon siswa baru, orang tua, dan masyarakat mengakses profil sekolah, agenda kegiatan, serta informasi PPDB secara terbuka.">
+                        <div class="news-card-top">
+                            <span class="news-pill hot-pill">Viral • PPDB</span>
+                            <time>29 Nov 2026</time>
+                        </div>
+                        <h3>Arah Layanan Informasi Publik &amp; Kesiapan PPDB Tahun Ajaran 2026/2027</h3>
+                        <p>Calon peserta didik dapat memantau alur informasi pendaftaran serta mengajukan pertanyaan seputar persyaratan masuk SNAMA.</p>
+                        <button type="button" class="news-read-link open-news-detail">Baca Selengkapnya →</button>
+                    </article>
+
+                    <article class="liquid-glass card-pad news-card news-card-item" data-news-cat="kesiswaan" data-news-title="Gerakan Literasi Sekolah &amp; Pembinaan Karya Tulis serta OSN" data-news-date="25 Nov 2026" data-news-tag="LITERASI &amp; SAINS" data-news-body="Melalui pendampingan guru pembina, siswa didorong aktif membaca, menulis opini atau karya ilmiah sederhana, serta mengasah kemampuan analisis untuk kompetisi sains.">
+                        <div class="news-card-top">
+                            <span class="news-pill">Literasi &amp; Sains</span>
+                            <time>25 Nov 2026</time>
+                        </div>
+                        <h3>Gerakan Literasi Sekolah &amp; Pembinaan Karya Tulis serta OSN</h3>
+                        <p>Penguatan budaya baca dan bimbingan olimpiade mata pelajaran guna menumbuhkan daya pikir kritis sejak dini.</p>
+                        <button type="button" class="news-read-link open-news-detail">Baca Selengkapnya →</button>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer 3 Kolom SNAMA -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-brand-top">
+                        <div class="footer-logo-box">
+                            <img src="aset/foto/Logo_SMANSA.png" alt="Logo SMAN 1 Nanga Mahap">
+                        </div>
+                        <div>
+                            <strong class="footer-title">SMA Negeri 1 Nanga Mahap</strong>
+                            <span class="footer-sub">Kecamatan Nanga Mahap • Kabupaten Sekadau</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">
+                        Media informasi resmi SMA Negeri 1 Nanga Mahap dalam menyampaikan profil sekolah, kegiatan akademik &amp; non-akademik, layanan PPDB, serta informasi pendidikan kepada warga sekolah dan masyarakat secara terbuka.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>MENU INFORMASI</h4>
+                    <ul class="footer-links">
+                        <li><a href="beranda.html">Beranda &amp; Sambutan</a></li>
+                        <li><a href="profil.html">Profil, Visi &amp; Misi Sekolah</a></li>
+                        <li><a href="ekskul-guru.html">Ekstrakurikuler &amp; Dewan Guru</a></li>
+                        <li><a href="berita.html">Berita &amp; Agenda Kegiatan</a></li>
+                        <li><a href="ppdb.html">Informasi PPDB Online</a></li>
+                        <li><a href="kontak.html">Kontak &amp; Layanan Informasi</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>KONTAK &amp; JAM LAYANAN KANTOR</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <span class="footer-icon" aria-hidden="true">📍</span>
+                            <span>Jl. Raya Nanga Mahap, Kec. Nanga Mahap, Kab. Sekadau, Kalimantan Barat</span>
+                        </li>
+                        <li>
+                            <span class="footer-icon" aria-hidden="true">📞</span>
+                            <span>Layanan Tata Usaha: 0812-0000-0000 (WhatsApp)</span>
+                        </li>
+                        <li>
+                            <span class="footer-icon" aria-hidden="true">✉️</span>
+                            <span>info@sman1nangamahap.sch.id</span>
+                        </li>
+                        <li>
+                            <span class="footer-icon" aria-hidden="true">🕒</span>
+                            <div>
+                                <div>Senin – Jumat: 07.15 – 14.30 WIB</div>
+                                <small>Sabtu: Kegiatan Ekstrakurikuler &amp; Layanan Terbatas</small>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 SMA Negeri 1 Nanga Mahap. Seluruh Hak Cipta Dilindungi.</span>
+                <span>Portal Informasi Sekolah • Kec. Nanga Mahap, Kab. Sekadau</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Detail Berita -->
+    <div id="news-detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
+        <div class="liquid-glass modal-box news-modal-wide">
+            <button type="button" class="modal-close" id="close-news-detail-btn" aria-label="Tutup">&times;</button>
+            <div class="news-modal-meta">
+                <span class="news-pill hot-pill" id="news-modal-tag">BERITA</span>
+                <time id="news-modal-date"></time>
+            </div>
+            <h3 id="news-modal-title" style="margin-top: 8px;"></h3>
+            <p id="news-modal-body" style="margin: 14px 0 22px; color: var(--text-muted); line-height: 1.7;"></p>
+            <button type="button" class="btn btn-primary" id="ok-news-detail-btn">Tutup Berita</button>
+        </div>
+    </div>
+
+    <!-- Modal Informasi -->
+    <div id="info-modal" class="modal hidden">
+        <div class="liquid-glass modal-box">
+            <button type="button" class="modal-close" onclick="closeInfoModal()" aria-label="Tutup">&times;</button>
+            <h3 id="modal-title"></h3>
+            <p id="modal-body" style="margin: 12px 0 20px; color: var(--text-muted);"></p>
+            <button type="button" class="btn btn-primary" onclick="closeInfoModal()">Mengerti</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        (function () {
+            const STORAGE_KEY = 'snama-berita-room-v1';
+            let activeSenderRole = 'User';
+
+            const defaultThreads = [
+                {
+                    id: 't-1',
+                    author: 'Admin SNAMA',
+                    role: 'Admin SNAMA',
+                    topic: 'CBT & Akademik',
+                    time: 'Hari ini • 09.15',
+                    text: 'Halo warga SNAMA! Jika ada kendala akun atau jadwal simulasi evaluasi semester berbasis komputer, silakan balas di thread ini.',
+                    replies: [
+                        {
+                            id: 'r-1',
+                            author: 'Rina (Siswa XII)',
+                            role: 'User',
+                            time: '09.28',
+                            text: 'Min, apakah simulasi CBT memakai akun belajar masing-masing atau kartu ujian dari panitia?'
+                        },
+                        {
+                            id: 'r-2',
+                            author: 'Admin SNAMA',
+                            role: 'Admin SNAMA',
+                            time: '09.40',
+                            text: 'Siap Rina, teknis kartu ujian & panduan login akan dibagikan melalui wali kelas serta ditempel di papan pengumuman sekolah.'
+                        }
+                    ]
+                },
+                {
+                    id: 't-2',
+                    author: 'Pak Hendra (Wali Calon Siswa)',
+                    role: 'User',
+                    topic: 'PPDB 2026/2027',
+                    time: 'Kemarin • 14.10',
+                    text: 'Selamat siang, untuk informasi awal PPDB tahun ajaran 2026/2027 berkas apa saja yang perlu mulai disiapkan?',
+                    replies: [
+                        {
+                            id: 'r-3',
+                            author: 'Admin SNAMA',
+                            role: 'Admin SNAMA',
+                            time: '15.05',
+                            text: 'Selamat siang Pak Hendra. Umumnya disiapkan Kartu Keluarga, akta kelahiran, rapor/SKL jenjang sebelumnya, dan pas foto. Detail jadwal resmi akan diumumkan pada portal PPDB.'
+                        }
+                    ]
+                }
+            ];
+
+            function loadThreads() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return defaultThreads;
+                    const parsed = JSON.parse(raw);
+                    return Array.isArray(parsed) && parsed.length ? parsed : defaultThreads;
+                } catch (err) {
+                    return defaultThreads;
+                }
+            }
+
+            function saveThreads(threads) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(threads));
+                } catch (err) {}
+            }
+
+            let threads = loadThreads();
+
+            const roleUserBtn = document.getElementById('role-user-btn');
+            const roleAdminBtn = document.getElementById('role-admin-btn');
+            const activeRoleIndicator = document.getElementById('active-role-indicator');
+            const threadAuthorInput = document.getElementById('thread-author');
+
+            function setRole(role) {
+                activeSenderRole = role;
+                const isAdmin = role === 'Admin SNAMA';
+                if (roleUserBtn) roleUserBtn.classList.toggle('active', !isAdmin);
+                if (roleAdminBtn) roleAdminBtn.classList.toggle('active', isAdmin);
+                if (activeRoleIndicator) {
+                    activeRoleIndicator.innerHTML = 'Mode aktif: <strong>' + escapeHtml(role) + '</strong>';
+                }
+                if (threadAuthorInput && !threadAuthorInput.value.trim()) {
+                    threadAuthorInput.placeholder = isAdmin
+                        ? 'Nama Admin (contoh: Admin TU / Wakasek Kesiswaan)'
+                        : 'Nama Anda (contoh: Budi / Orang Tua Siswa)';
+                }
+            }
+
+            if (roleUserBtn) roleUserBtn.addEventListener('click', () => setRole('User'));
+            if (roleAdminBtn) roleAdminBtn.addEventListener('click', () => setRole('Admin SNAMA'));
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function formatNow() {
+                const now = new Date();
+                const hh = String(now.getHours()).padStart(2, '0');
+                const mm = String(now.getMinutes()).padStart(2, '0');
+                return 'Baru saja • ' + hh + '.' + mm;
+            }
+
+            const threadListEl = document.getElementById('discussion-thread-list');
+
+            function renderThreads() {
+                if (!threadListEl) return;
+                threadListEl.innerHTML = threads.map((t) => {
+                    const isAdminThread = t.role === 'Admin SNAMA';
+                    const repliesHtml = (t.replies || []).map((r) => {
+                        const isAdminReply = r.role === 'Admin SNAMA';
+                        return `
+                            <div class="reply-item ${isAdminReply ? 'is-admin' : 'is-user'}">
+                                <div class="reply-head">
+                                    <span class="sender-chip ${isAdminReply ? 'admin-chip' : 'user-chip'}">${escapeHtml(r.author)} • ${escapeHtml(r.role)}</span>
+                                    <time>${escapeHtml(r.time)}</time>
+                                </div>
+                                <p>${escapeHtml(r.text)}</p>
+                            </div>
+                        `;
+                    }).join('');
+
+                    return `
+                        <article class="thread-card ${isAdminThread ? 'thread-admin' : 'thread-user'}" data-thread-id="${escapeHtml(t.id)}">
+                            <div class="thread-head">
+                                <div class="thread-author-wrap">
+                                    <span class="sender-chip ${isAdminThread ? 'admin-chip' : 'user-chip'}">${escapeHtml(t.author)} • ${escapeHtml(t.role)}</span>
+                                    <span class="thread-topic-tag">${escapeHtml(t.topic)}</span>
+                                </div>
+                                <time>${escapeHtml(t.time)}</time>
+                            </div>
+                            <p class="thread-body">${escapeHtml(t.text)}</p>
+
+                            <div class="replies-box">
+                                ${repliesHtml}
+                            </div>
+
+                            <form class="reply-form" data-reply-for="${escapeHtml(t.id)}">
+                                <input type="text" class="glass-input reply-input" placeholder="Balas sebagai ${escapeHtml(activeSenderRole)}..." required>
+                                <button type="submit" class="btn btn-glass reply-submit-btn">Balas</button>
+                            </form>
+                        </article>
+                    `;
+                }).join('');
+            }
+
+            const newThreadForm = document.getElementById('new-thread-form');
+            const threadTopicInput = document.getElementById('thread-topic');
+            const threadMessageInput = document.getElementById('thread-message');
+
+            if (newThreadForm) {
+                newThreadForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const author = threadAuthorInput ? threadAuthorInput.value.trim() : '';
+                    const topic = threadTopicInput ? threadTopicInput.value : 'Pengumuman Umum';
+                    const text = threadMessageInput ? threadMessageInput.value.trim() : '';
+                    if (!author || !text) return;
+
+                    threads.unshift({
+                        id: 't-' + Date.now(),
+                        author: author,
+                        role: activeSenderRole,
+                        topic: topic,
+                        time: formatNow(),
+                        text: text,
+                        replies: []
+                    });
+                    saveThreads(threads);
+                    renderThreads();
+                    if (threadMessageInput) threadMessageInput.value = '';
+                });
+            }
+
+            if (threadListEl) {
+                threadListEl.addEventListener('submit', (e) => {
+                    const form = e.target.closest('.reply-form');
+                    if (!form) return;
+                    e.preventDefault();
+
+                    const threadId = form.getAttribute('data-reply-for');
+                    const input = form.querySelector('.reply-input');
+                    const customName = threadAuthorInput && threadAuthorInput.value.trim()
+                        ? threadAuthorInput.value.trim()
+                        : (activeSenderRole === 'Admin SNAMA' ? 'Admin SNAMA' : 'Warga SNAMA');
+                    const replyText = input ? input.value.trim() : '';
+                    if (!replyText) return;
+
+                    const targetThread = threads.find((item) => item.id === threadId);
+                    if (!targetThread) return;
+
+                    targetThread.replies = targetThread.replies || [];
+                    targetThread.replies.push({
+                        id: 'r-' + Date.now(),
+                        author: customName,
+                        role: activeSenderRole,
+                        time: formatNow(),
+                        text: replyText
+                    });
+
+                    saveThreads(threads);
+                    renderThreads();
+                });
+            }
+
+            renderThreads();
+
+            // Filter Berita
+            const newsFilterBtns = document.querySelectorAll('[data-news-filter]');
+            const newsItems = document.querySelectorAll('.news-card-item');
+
+            newsFilterBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-news-filter');
+                    newsFilterBtns.forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    newsItems.forEach((item) => {
+                        const cat = item.getAttribute('data-news-cat');
+                        const show = filter === 'all' || cat === filter;
+                        item.style.display = show ? '' : 'none';
+                    });
+                });
+            });
+
+            // Modal Detail Berita
+            const newsModal = document.getElementById('news-detail-modal');
+            const newsModalTag = document.getElementById('news-modal-tag');
+            const newsModalDate = document.getElementById('news-modal-date');
+            const newsModalTitle = document.getElementById('news-modal-title');
+            const newsModalBody = document.getElementById('news-modal-body');
+            const closeNewsModalBtn = document.getElementById('close-news-detail-btn');
+            const okNewsModalBtn = document.getElementById('ok-news-detail-btn');
+
+            function closeNewsDetailModal() {
+                if (newsModal) newsModal.classList.add('hidden');
+            }
+
+            document.querySelectorAll('.open-news-detail').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const card = btn.closest('.news-card-item');
+                    if (!card || !newsModal) return;
+                    if (newsModalTag) newsModalTag.textContent = card.getAttribute('data-news-tag') || 'BERITA';
+                    if (newsModalDate) newsModalDate.textContent = card.getAttribute('data-news-date') || '';
+                    if (newsModalTitle) newsModalTitle.textContent = card.getAttribute('data-news-title') || '';
+                    if (newsModalBody) newsModalBody.textContent = card.getAttribute('data-news-body') || '';
+                    newsModal.classList.remove('hidden');
+                });
+            });
+
+            if (closeNewsModalBtn) closeNewsModalBtn.addEventListener('click', closeNewsDetailModal);
+            if (okNewsModalBtn) okNewsModalBtn.addEventListener('click', closeNewsDetailModal);
+            if (newsModal) {
+                newsModal.addEventListener('click', (e) => {
+                    if (e.target === newsModal) closeNewsDetailModal();
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

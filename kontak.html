@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak &amp; Layanan Informasi • SMA Negeri 1 Nanga Mahap (SNAMA)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('snama-theme');
+                if (savedTheme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Layar Loading 5 Titik (Ring Ungu -> Titik Ungu Melompat) -->
+    <div id="page-loader" class="page-loader" aria-hidden="true">
+        <div class="loader-box">
+            <div class="loader-dots">
+                <span class="dot-ring"></span>
+                <span class="dot-ring"></span>
+                <span class="dot-ring"></span>
+                <span class="dot-ring"></span>
+                <span class="dot-ring"></span>
+            </div>
+            <span class="loader-text">Memuat Portal SNAMA...</span>
+        </div>
+    </div>
+
+    <!-- Watermark Logo SNAMA Samar di Latar Belakang -->
+    <div class="bg-watermark" aria-hidden="true">
+        <div class="watermark-emblem">
+            <img src="aset/foto/Logo_SMANSA.png" alt="Logo SMAN 1 Nanga Mahap">
+            <span>SNAMA</span>
+            <small>NANGA MAHAP</small>
+        </div>
+    </div>
+
+    <!-- Ticker Pengumuman Berjalan -->
+    <div class="ticker-strip">
+        <div class="container ticker-flex">
+            <span class="ticker-tag">PENGUMUMAN</span>
+            <div class="ticker-track">
+                <div class="ticker-move">
+                    <span>Informasi PPDB Tahun Ajaran 2026/2027 • Persiapan Evaluasi Semester Berbasis Komputer SNAMA • Pembinaan Prestasi Akademik &amp; Non-Akademik Kecamatan Nanga Mahap, Kabupaten Sekadau</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar Liquid Glass -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="beranda.html" class="brand">
+                <div class="brand-logo">
+                    <img src="aset/foto/Logo_SMANSA.png" alt="Logo SMAN 1 Nanga Mahap">
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">SMAN 1 NANGA MAHAP</span>
+                    <span class="brand-sub">SNAMA • Kab. Sekadau</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" id="nav-menu">
+                <a href="beranda.html" class="nav-link">Beranda</a>
+                <a href="profil.html" class="nav-link">Profil</a>
+                <a href="ekskul-guru.html" class="nav-link">Ekskul &amp; Guru</a>
+                <a href="berita.html" class="nav-link">Berita</a>
+                <a href="ppdb.html" class="nav-link">PPDB</a>
+                <a href="kontak.html" class="nav-link active">Kontak</a>
+                <button type="button" class="theme-switch" id="theme-toggle" role="switch" aria-checked="false" aria-label="Mode Gelap" title="Ganti Mode Gelap / Terang">
+                    <span class="switch-track">
+                        <span class="switch-char switch-off" aria-hidden="true">O</span>
+                        <span class="switch-char switch-on" aria-hidden="true">I</span>
+                        <span class="switch-thumb" aria-hidden="true"></span>
+                    </span>
+                    <span class="switch-text" id="theme-label">O</span>
+                </button>
+                <button type="button" class="btn-cbt" onclick="openCbtNotice()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+                    Portal CBT
+                </button>
+            </nav>
+
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Buka Menu">☰</button>
+        </div>
+    </header>
+
+    <!-- Konten Utama Kontak -->
+    <main class="page-section">
+        <div class="container">
+            <div class="liquid-glass section-title-glass">
+                <span class="kicker">PUSAT BANTUAN &amp; DIREKTORI</span>
+                <h2>Kontak &amp; Layanan Informasi SNAMA</h2>
+            </div>
+
+            <!-- Layout Split ala Referensi: Panel Kiri Direktori/Properti + Panel Kanan Formulir 2 Langkah -->
+            <section class="contact-split-stage" aria-label="Direktori Kontak dan Formulir Pesan">
+                <!-- Panel Kiri: Direktori / Properties -->
+                <aside class="liquid-glass contact-props-panel">
+                    <div class="props-head">
+                        <span class="badge-pill">Direktori Kontak</span>
+                        <h3>Info &amp; Properti Layanan</h3>
+                        <p>Cari kanal layanan, alamat, atau bidang tujuan sebelum mengirim pesan.</p>
+                    </div>
+
+                    <div class="props-search-wrap">
+                        <input type="search" id="contact-prop-search" class="glass-input props-search-input" placeholder="Cari info (email, WA, lokasi, PPDB, CBT)...">
+                    </div>
+
+                    <div class="props-grid" id="contact-props-grid">
+                        <button type="button" class="prop-tile" data-prop-key="Email" data-prop-val="info@sman1nangamahap.sch.id" data-prop-topic="Administrasi &amp; Umum">
+                            <span class="prop-badge">✉️</span>
+                            <span class="prop-label">Email</span>
+                        </button>
+
+                        <button type="button" class="prop-tile" data-prop-key="Phone / WA" data-prop-val="0812-0000-0000" data-prop-topic="Layanan Tata Usaha">
+                            <span class="prop-badge">📞</span>
+                            <span class="prop-label">Phone / WA</span>
+                        </button>
+
+                        <button type="button" class="prop-tile" data-prop-key="City / Lokasi" data-prop-val="Nanga Mahap, Kab. Sekadau" data-prop-topic="Kunjungan Sekolah">
+                            <span class="prop-badge">📍</span>
+                            <span class="prop-label">City</span>
+                        </button>
+
+                        <button type="button" class="prop-tile" data-prop-key="Role Pengirim" data-prop-val="Siswa / Orang Tua / Tamu" data-prop-topic="Administrasi &amp; Umum">
+                            <span class="prop-badge">👤</span>
+                            <span class="prop-label">Role</span>
+                        </button>
+
+                        <button type="button" class="prop-tile" data-prop-key="Jam Layanan" data-prop-val="Sen–Jum 07.15–14.30 WIB" data-prop-topic="Layanan Tata Usaha">
+                            <span class="prop-badge">🕒</span>
+                            <span class="prop-label">Jam Buka</span>
+                        </button>
+
+                        <button type="button" class="prop-tile" data-prop-key="Layanan PPDB" data-prop-val="Informasi TA 2026/2027" data-prop-topic="PPDB &amp; Pendaftaran">
+                            <span class="prop-badge">🎓</span>
+                            <span class="prop-label">PPDB Info</span>
+                        </button>
+
+                        <button type="button" class="prop-tile" data-prop-key="Bidang CBT" data-prop-val="Akun &amp; Evaluasi Komputer" data-prop-topic="CBT &amp; Akademik">
+                            <span class="prop-badge">💻</span>
+                            <span class="prop-label">CBT &amp; IT</span>
+                        </button>
+
+                        <button type="button" class="prop-tile" data-prop-key="Kesiswaan" data-prop-val="Ekskul &amp; Pembinaan" data-prop-topic="Kesiswaan &amp; Ekskul">
+                            <span class="prop-badge">🏆</span>
+                            <span class="prop-label">Kesiswaan</span>
+                        </button>
+                    </div>
+
+                    <div class="prop-detail-box" id="contact-prop-detail">
+                        <strong>Jl. Raya Nanga Mahap, Kec. Nanga Mahap, Kab. Sekadau, Kalbar</strong>
+                        <span>Klik salah satu kotak properti di atas untuk melihat detail atau memilih topik pesan.</span>
+                    </div>
+                </aside>
+
+                <!-- Panel Kanan: Contact Us 2 Langkah -->
+                <div class="liquid-glass contact-form-panel">
+                    <div class="contact-form-top">
+                        <h2>Contact Us</h2>
+                        <p>Sampaikan pertanyaan, keperluan administrasi, atau informasi resmi ke SMA Negeri 1 Nanga Mahap. Kami akan menindaklanjuti sesuai jam layanan sekolah.</p>
+                    </div>
+
+                    <form id="contact-wizard-form" novalidate>
+                        <!-- Step 1 -->
+                        <div class="wizard-step active" id="contact-step-1">
+                            <div class="wizard-two-inputs">
+                                <div class="wizard-field">
+                                    <label for="contact-first-name">First name:</label>
+                                    <input type="text" id="contact-first-name" class="glass-input" placeholder="Nama depan" required>
+                                </div>
+                                <div class="wizard-field">
+                                    <label for="contact-last-name">Last name:</label>
+                                    <input type="text" id="contact-last-name" class="glass-input" placeholder="Nama belakang" required>
+                                </div>
+                            </div>
+
+                            <div class="wizard-two-inputs" style="margin-top: 14px;">
+                                <div class="wizard-field">
+                                    <label for="contact-email">Email / No. WA:</label>
+                                    <input type="text" id="contact-email" class="glass-input" placeholder="nama@email.com atau 08xx" required>
+                                </div>
+                                <div class="wizard-field">
+                                    <label for="contact-role">Role:</label>
+                                    <select id="contact-role" class="glass-input">
+                                        <option value="Calon Siswa / Siswa">Calon Siswa / Siswa</option>
+                                        <option value="Orang Tua / Wali">Orang Tua / Wali</option>
+                                        <option value="Alumni / Masyarakat">Alumni / Masyarakat</option>
+                                        <option value="Mitra / Instansi">Mitra / Instansi</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="wizard-step" id="contact-step-2">
+                            <div class="wizard-field">
+                                <label for="contact-topic">Topik Layanan:</label>
+                                <select id="contact-topic" class="glass-input">
+                                    <option value="Administrasi &amp; Umum">Administrasi &amp; Umum</option>
+                                    <option value="Layanan Tata Usaha">Layanan Tata Usaha</option>
+                                    <option value="PPDB &amp; Pendaftaran">PPDB &amp; Pendaftaran</option>
+                                    <option value="CBT &amp; Akademik">CBT &amp; Akademik</option>
+                                    <option value="Kesiswaan &amp; Ekskul">Kesiswaan &amp; Ekskul</option>
+                                    <option value="Kunjungan Sekolah">Kunjungan Sekolah</option>
+                                </select>
+                            </div>
+
+                            <div class="wizard-field" style="margin-top: 14px;">
+                                <label for="contact-message">Pesan / Keperluan:</label>
+                                <textarea id="contact-message" rows="3" class="glass-input wizard-textarea" placeholder="Tuliskan pertanyaan atau keperluan Anda secara jelas..." required></textarea>
+                            </div>
+                        </div>
+
+                        <p class="wizard-error hidden" id="contact-wizard-error"></p>
+
+                        <!-- Footer Step 1 of 2 + Progress + Next/Back/Submit -->
+                        <div class="wizard-footer">
+                            <div class="wizard-progress-wrap">
+                                <span class="wizard-step-label" id="contact-step-counter">1 of 2</span>
+                                <div class="wizard-progress-track">
+                                    <div class="wizard-progress-fill" id="contact-progress-fill" style="width: 50%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="wizard-actions">
+                                <button type="button" class="btn btn-glass hidden" id="contact-prev-btn">Back</button>
+                                <button type="button" class="btn btn-primary" id="contact-next-btn">Next</button>
+                                <button type="submit" class="btn btn-primary hidden" id="contact-submit-btn">Kirim Pesan</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer 3 Kolom SNAMA -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-brand-top">
+                        <div class="footer-logo-box">
+                            <img src="aset/foto/Logo_SMANSA.png" alt="Logo SMAN 1 Nanga Mahap">
+                        </div>
+                        <div>
+                            <strong class="footer-title">SMA Negeri 1 Nanga Mahap</strong>
+                            <span class="footer-sub">Kecamatan Nanga Mahap • Kabupaten Sekadau</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">
+                        Media informasi resmi SMA Negeri 1 Nanga Mahap dalam menyampaikan profil sekolah, kegiatan akademik &amp; non-akademik, layanan PPDB, serta informasi pendidikan kepada warga sekolah dan masyarakat secara terbuka.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>MENU INFORMASI</h4>
+                    <ul class="footer-links">
+                        <li><a href="beranda.html">Beranda &amp; Sambutan</a></li>
+                        <li><a href="profil.html">Profil, Visi &amp; Misi Sekolah</a></li>
+                        <li><a href="ekskul-guru.html">Ekstrakurikuler &amp; Dewan Guru</a></li>
+                        <li><a href="berita.html">Berita &amp; Agenda Kegiatan</a></li>
+                        <li><a href="ppdb.html">Informasi PPDB Online</a></li>
+                        <li><a href="kontak.html">Kontak &amp; Layanan Informasi</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>KONTAK &amp; JAM LAYANAN KANTOR</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <span class="footer-icon" aria-hidden="true">📍</span>
+                            <span>Jl. Raya Nanga Mahap, Kec. Nanga Mahap, Kab. Sekadau, Kalimantan Barat</span>
+                        </li>
+                        <li>
+                            <span class="footer-icon" aria-hidden="true">📞</span>
+                            <span>Layanan Tata Usaha: 0812-0000-0000 (WhatsApp)</span>
+                        </li>
+                        <li>
+                            <span class="footer-icon" aria-hidden="true">✉️</span>
+                            <span>info@sman1nangamahap.sch.id</span>
+                        </li>
+                        <li>
+                            <span class="footer-icon" aria-hidden="true">🕒</span>
+                            <div>
+                                <div>Senin – Jumat: 07.15 – 14.30 WIB</div>
+                                <small>Sabtu: Kegiatan Ekstrakurikuler &amp; Layanan Terbatas</small>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 SMA Negeri 1 Nanga Mahap. Seluruh Hak Cipta Dilindungi.</span>
+                <span>Portal Informasi Sekolah • Kec. Nanga Mahap, Kab. Sekadau</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Informasi -->
+    <div id="info-modal" class="modal hidden">
+        <div class="liquid-glass modal-box">
+            <button type="button" class="modal-close" onclick="closeInfoModal()" aria-label="Tutup">&times;</button>
+            <h3 id="modal-title"></h3>
+            <p id="modal-body" style="margin: 12px 0 20px; color: var(--text-muted);"></p>
+            <button type="button" class="btn btn-primary" onclick="closeInfoModal()">Mengerti</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        (function () {
+            const propSearch = document.getElementById('contact-prop-search');
+            const propTiles = document.querySelectorAll('.prop-tile');
+            const propDetail = document.getElementById('contact-prop-detail');
+            const topicSelect = document.getElementById('contact-topic');
+
+            if (propSearch) {
+                propSearch.addEventListener('input', () => {
+                    const q = propSearch.value.trim().toLowerCase();
+                    propTiles.forEach((tile) => {
+                        const haystack = (
+                            tile.textContent + ' ' +
+                            (tile.getAttribute('data-prop-val') || '') + ' ' +
+                            (tile.getAttribute('data-prop-topic') || '')
+                        ).toLowerCase();
+                        tile.style.display = !q || haystack.includes(q) ? '' : 'none';
+                    });
+                });
+            }
+
+            propTiles.forEach((tile) => {
+                tile.addEventListener('click', () => {
+                    propTiles.forEach((t) => t.classList.remove('active'));
+                    tile.classList.add('active');
+
+                    const key = tile.getAttribute('data-prop-key') || 'Info';
+                    const val = tile.getAttribute('data-prop-val') || '-';
+                    const topic = tile.getAttribute('data-prop-topic') || '';
+
+                    if (propDetail) {
+                        propDetail.innerHTML = '<strong>' + key + ': ' + val + '</strong><span>Topik terkait: ' + topic + '</span>';
+                    }
+                    if (topic && topicSelect) {
+                        topicSelect.value = topic;
+                    }
+                });
+            });
+
+            // Wizard 2 Langkah
+            const step1 = document.getElementById('contact-step-1');
+            const step2 = document.getElementById('contact-step-2');
+            const nextBtn = document.getElementById('contact-next-btn');
+            const prevBtn = document.getElementById('contact-prev-btn');
+            const submitBtn = document.getElementById('contact-submit-btn');
+            const stepCounter = document.getElementById('contact-step-counter');
+            const progressFill = document.getElementById('contact-progress-fill');
+            const errorEl = document.getElementById('contact-wizard-error');
+            const form = document.getElementById('contact-wizard-form');
+
+            const firstNameInput = document.getElementById('contact-first-name');
+            const lastNameInput = document.getElementById('contact-last-name');
+            const emailInput = document.getElementById('contact-email');
+            const roleSelect = document.getElementById('contact-role');
+            const messageInput = document.getElementById('contact-message');
+
+            let currentStep = 1;
+
+            function showError(msg) {
+                if (!errorEl) return;
+                errorEl.textContent = msg;
+                errorEl.classList.remove('hidden');
+            }
+
+            function clearError() {
+                if (!errorEl) return;
+                errorEl.textContent = '';
+                errorEl.classList.add('hidden');
+            }
+
+            function setStep(step) {
+                currentStep = step;
+                clearError();
+                const isStep1 = step === 1;
+
+                if (step1) step1.classList.toggle('active', isStep1);
+                if (step2) step2.classList.toggle('active', !isStep1);
+
+                if (prevBtn) prevBtn.classList.toggle('hidden', isStep1);
+                if (nextBtn) nextBtn.classList.toggle('hidden', !isStep1);
+                if (submitBtn) submitBtn.classList.toggle('hidden', isStep1);
+
+                if (stepCounter) stepCounter.textContent = isStep1 ? '1 of 2' : '2 of 2';
+                if (progressFill) progressFill.style.width = isStep1 ? '50%' : '100%';
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    const fn = firstNameInput ? firstNameInput.value.trim() : '';
+                    const ln = lastNameInput ? lastNameInput.value.trim() : '';
+                    const em = emailInput ? emailInput.value.trim() : '';
+                    if (!fn || !ln || !em) {
+                        showError('Lengkapi First name, Last name, dan Email / No. WA terlebih dahulu.');
+                        return;
+                    }
+                    setStep(2);
+                });
+            }
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => setStep(1));
+            }
+
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const fn = firstNameInput ? firstNameInput.value.trim() : '';
+                    const ln = lastNameInput ? lastNameInput.value.trim() : '';
+                    const msg = messageInput ? messageInput.value.trim() : '';
+                    const top = topicSelect ? topicSelect.value : 'Administrasi & Umum';
+                    const rl = roleSelect ? roleSelect.value : 'Pengunjung';
+
+                    if (!msg) {
+                        showError('Silakan isi pesan atau keperluan Anda sebelum mengirim.');
+                        return;
+                    }
+
+                    clearError();
+
+                    const modal = document.getElementById('info-modal');
+                    const mTitle = document.getElementById('modal-title');
+                    const mBody = document.getElementById('modal-body');
+
+                    if (mTitle && mBody && modal) {
+                        mTitle.textContent = 'Pesan Tercatat';
+                        mBody.textContent =
+                            'Terima kasih, ' + fn + ' ' + ln + ' (' + rl + '). Topik "' + top +
+                            '" telah dicatat pada form kontak SNAMA. Untuk layanan langsung dapat menghubungi info@sman1nangamahap.sch.id atau TU sekolah.';
+                        modal.classList.remove('hidden');
+                    }
+
+                    form.reset();
+                    setStep(1);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

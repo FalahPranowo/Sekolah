@@ -1,0 +1,280 @@
+<!-- snama-web/
+├── beranda.html        # Halaman Beranda (tanpa duplikasi daftar menu navbar di isinya)
+├── profil.html         # Halaman Profil, Sejarah, Visi & Misi
+├── ekskul-guru.html    # Halaman Ekstrakurikuler & Guru
+├── berita.html         # Halaman Berita & Agenda
+├── ppdb.html           # Halaman PPDB Online
+├── kontak.html         # Halaman Kontak & Lokasi
+├── css/
+│   └── style.css       # 1 file CSS utama (nuansa violet, liquid glass, watermark logo, dark mode)
+└── js/
+    └── main.js         # 1 file JS utama untuk semua halaman -->
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda • SMA Negeri 1 Nanga Mahap (SNAMA)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('snama-theme');
+                if (savedTheme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Layar Loading 5 Titik (Ring Ungu -> Titik Ungu Melompat) -->
+    <div id="page-loader" class="page-loader" aria-hidden="true">
+        <div class="loader-box">
+            <div class="loader-dots">
+                <span class="dot-ring"></span>
+                <span class="dot-ring"></span>
+                <span class="dot-ring"></span>
+                <span class="dot-ring"></span>
+                <span class="dot-ring"></span>
+            </div>
+            <span class="loader-text">Memuat Portal SNAMA...</span>
+        </div>
+    </div>
+
+    <!-- Watermark Logo SNAMA Samar di Latar Belakang -->
+    <div class="bg-watermark" aria-hidden="true">
+        <div class="watermark-emblem">
+            <img src="aset/foto/Logo_SMANSA.png" alt="Logo SMAN 1 Nanga Mahap">
+            <span>SNAMA</span>
+            <small>NANGA MAHAP</small>
+        </div>
+    </div>
+
+    <!-- Ticker Pengumuman Berjalan -->
+    <div class="ticker-strip">
+        <div class="container ticker-flex">
+            <span class="ticker-tag">PENGUMUMAN</span>
+            <div class="ticker-track">
+                <div class="ticker-move">
+                    <span>Informasi PPDB Tahun Ajaran 2026/2027 • Persiapan Evaluasi Semester Berbasis Komputer SNAMA • Pembinaan Prestasi Akademik & Non-Akademik Kecamatan Nanga Mahap, Kabupaten Sekadau</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar Liquid Glass -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="beranda.html" class="brand">
+                <div class="brand-logo">
+                    <img src="aset/foto/Logo_SMANSA.png" alt="Logo SMAN 1 Nanga Mahap">
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">SMAN 1 NANGA MAHAP</span>
+                    <span class="brand-sub">SNAMA • Kab. Sekadau</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" id="nav-menu">
+                <a href="beranda.html" class="nav-link active">Beranda</a>
+                <a href="profil.html" class="nav-link">Profil</a>
+                <a href="ekskul-guru.html" class="nav-link">Ekskul & Guru</a>
+                <a href="berita.html" class="nav-link">Berita</a>
+                <a href="ppdb.html" class="nav-link">PPDB</a>
+                <a href="kontak.html" class="nav-link">Kontak</a>
+                <button type="button" class="theme-switch" id="theme-toggle" role="switch" aria-checked="false" aria-label="Mode Gelap" title="Ganti Mode Gelap / Terang">
+                    <span class="switch-track">
+                        <span class="switch-char switch-off" aria-hidden="true">O</span>
+                        <span class="switch-char switch-on" aria-hidden="true">I</span>
+                        <span class="switch-thumb" aria-hidden="true"></span>
+                    </span>
+                    <span class="switch-text" id="theme-label">O</span>
+                </button>
+                <button type="button" class="btn-cbt" onclick="openCbtNotice()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+                    Portal CBT
+                </button>
+            </nav>
+
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Buka Menu">☰</button>
+        </div>
+    </header>
+
+    <!-- Konten Utama Beranda -->
+    <main class="page-section">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="liquid-glass hero-box">
+                <div class="hero-copy">
+                    <div class="badge-pill">SMA Negeri 1 Nanga Mahap • SNAMA</div>
+                    <h1>Membangun Generasi Cerdas, Berkarakter & Adaptif</h1>
+                    <p>Portal resmi SMA Negeri 1 Nanga Mahap, Kabupaten Sekadau, Kalimantan Barat. Kami mengutamakan mutu pembelajaran, pembinaan karakter, serta pemanfaatan teknologi digital secara terarah.</p>
+                    <div class="hero-actions">
+                        <a href="ppdb.html" class="btn btn-primary">Daftar PPDB &rarr;</a>
+                        <a href="profil.html" class="btn btn-glass">Lihat Profil Sekolah</a>
+                    </div>
+                </div>
+
+                <div class="hero-media">
+                    <img src="https://bbgtksumut.kemendikdasmen.go.id/portal/wp-content/uploads/2026/01/ChatGPT-Image-12-Jun-2026-11.21.55.png" alt="Kegiatan Belajar Mengajar Siswa SNAMA">
+                    <div class="glass-chip">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                        <div>
+                            <strong>Pembelajaran Terarah</strong>
+                            <span>Akademik, Karakter & Literasi Digital</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistik Utama (Kotak-kotak Liquid Glass Blur) -->
+            <section class="stats-strip" aria-label="Statistik Sekolah">
+                <div class="liquid-glass stat-card">
+                    <h2>640+</h2>
+                    <p>Peserta Didik Aktif</p>
+                </div>
+                <div class="liquid-glass stat-card">
+                    <h2>42</h2>
+                    <p>Guru & Tenaga Kependidikan</p>
+                </div>
+                <div class="liquid-glass stat-card">
+                    <h2>14</h2>
+                    <p>Kegiatan Ekstrakurikuler</p>
+                </div>
+            </section>
+
+            <!-- 3 Pilar Unggulan SNAMA -->
+            <section class="home-block" aria-label="Pilar Unggulan SNAMA">
+                <div class="liquid-glass section-title-glass">
+                    <span class="kicker">PILAR UTAMA SNAMA</span>
+                    <h2>Fokus Pengembangan Sekolah</h2>
+                </div>
+                <div class="three-col">
+                    <div class="liquid-glass card-pad pillar-card">
+                        <div class="pillar-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        </div>
+                        <h3>Mutu Akademik & Prestasi</h3>
+                        <p>Pembelajaran terstruktur dan pendampingan kompetisi untuk mengasah nalar kritis serta kesiapan studi lanjut.</p>
+                    </div>
+                    <div class="liquid-glass card-pad pillar-card">
+                        <div class="pillar-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        </div>
+                        <h3>Karakter & Kearifan Lokal</h3>
+                        <p>Menanamkan kedisiplinan, tanggung jawab, sopan santun, dan kepedulian sosial di lingkungan sekolah.</p>
+                    </div>
+                    <div class="liquid-glass card-pad pillar-card">
+                        <div class="pillar-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                        </div>
+                        <h3>Layanan & Evaluasi Digital</h3>
+                        <p>Mendukung administrasi informasi sekolah serta persiapan sistem ujian berbasis komputer yang tertib.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cuplikan Sambutan Kepala Sekolah -->
+            <section class="home-block" aria-label="Sambutan Kepala Sekolah">
+                <div class="liquid-glass quote-card">
+                    <div class="quote-mark">“</div>
+                    <div>
+                        <p class="quote-text">Kami berupaya menghadirkan ruang belajar yang kondusif, berintegritas, dan terbuka terhadap kemajuan teknologi agar setiap siswa SNAMA dapat tumbuh sesuai potensinya.</p>
+                        <div class="quote-author">
+                            <div class="author-badge">KS</div>
+                            <div>
+                                <strong>Kepala SMA Negeri 1 Nanga Mahap</strong>
+                                <span>Kec. Nanga Mahap, Kab. Sekadau, Kalimantan Barat</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer 3 Kolom SNAMA -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Kolom 1: Identitas & Deskripsi -->
+                <div class="footer-brand">
+                    <div class="footer-brand-top">
+                        <div class="footer-logo-box">
+                            <img src="aset/foto/Logo_SMANSA.png" alt="Logo SMAN 1 Nanga Mahap">
+                        </div>
+                        <div>
+                            <strong class="footer-title">SMA Negeri 1 Nanga Mahap</strong>
+                            <span class="footer-sub">Kecamatan Nanga Mahap • Kabupaten Sekadau</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">
+                        Media informasi resmi SMA Negeri 1 Nanga Mahap dalam menyampaikan profil sekolah, kegiatan akademik &amp; non-akademik, layanan PPDB, serta informasi pendidikan kepada warga sekolah dan masyarakat secara terbuka.
+                    </p>
+                </div>
+
+                <!-- Kolom 2: Menu Informasi -->
+                <div class="footer-col">
+                    <h4>MENU INFORMASI</h4>
+                    <ul class="footer-links">
+                        <li><a href="beranda.html">Beranda &amp; Sambutan</a></li>
+                        <li><a href="profil.html">Profil, Visi &amp; Misi Sekolah</a></li>
+                        <li><a href="ekskul-guru.html">Ekstrakurikuler &amp; Dewan Guru</a></li>
+                        <li><a href="berita.html">Berita &amp; Agenda Kegiatan</a></li>
+                        <li><a href="ppdb.html">Informasi PPDB Online</a></li>
+                        <li><a href="kontak.html">Kontak &amp; Layanan Informasi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Kontak & Jam Layanan -->
+                <div class="footer-col">
+                    <h4>KONTAK &amp; JAM LAYANAN KANTOR</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <span class="footer-icon" aria-hidden="true">📍</span>
+                            <span>Jl. Raya Nanga Mahap, Kec. Nanga Mahap, Kab. Sekadau, Kalimantan Barat</span>
+                        </li>
+                        <li>
+                            <span class="footer-icon" aria-hidden="true">📞</span>
+                            <span>Layanan Tata Usaha: 0812-0000-0000 (WhatsApp)</span>
+                        </li>
+                        <li>
+                            <span class="footer-icon" aria-hidden="true">✉️</span>
+                            <span>info@sman1nangamahap.sch.id</span>
+                        </li>
+                        <li>
+                            <span class="footer-icon" aria-hidden="true">🕒</span>
+                            <div>
+                                <div>Senin – Jumat: 07.15 – 14.30 WIB</div>
+                                <small>Sabtu: Kegiatan Ekstrakurikuler &amp; Layanan Terbatas</small>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 SMA Negeri 1 Nanga Mahap. Seluruh Hak Cipta Dilindungi.</span>
+                <span>Portal Informasi Sekolah • Kec. Nanga Mahap, Kab. Sekadau</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Informasi -->
+    <div id="info-modal" class="modal hidden">
+        <div class="liquid-glass modal-box">
+            <button type="button" class="modal-close" onclick="closeInfoModal()" aria-label="Tutup">&times;</button>
+            <h3 id="modal-title"></h3>
+            <p id="modal-body" style="margin: 12px 0 20px; color: var(--text-muted);"></p>
+            <button type="button" class="btn btn-primary" onclick="closeInfoModal()">Mengerti</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
